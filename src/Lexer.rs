@@ -20,7 +20,7 @@ pub enum LEOMode {
 pub fn Lex(vec: BitVec<u8, Msb0>) -> Vec<Token> {
     let mut tokens = Vec::new();
     let mut i = 0;
-    const counter: usize = 2;
+    const counter: usize = 3;
     while i < vec.len() {
     if vec[i] == false && !vec[i + 1] && !vec[i+2] {
         tokens.push(nop);
