@@ -40,11 +40,11 @@ pub fn process(tokens: Vec<Token>) {
         copy(_) => {
             match tokens[IP] {
                 copy(LEOMode::Msb) => {
-                    let value = stack.pop().unwrap();
+                    let value = stack[stack.len() - 1];
                     stack.push(value);
                 }
                 _ => {
-                    let value = stack.pop().unwrap();
+                    let value = stack[0];
                     stack.insert(0, value);
                 }
             }
