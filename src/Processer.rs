@@ -7,6 +7,7 @@ use crate::Lexer::LEOMode;
 pub fn process(tokens: Vec<Token>) {
     let mut stack: BitVec<u8, Msb0> = BitVec::new();
     let mut IP = 0;
+    println!("h");
     while IP < tokens.len() {
     match tokens[IP] {
         nop => {
@@ -34,6 +35,8 @@ pub fn process(tokens: Vec<Token>) {
                 pop(LEOMode::Msb) => stack.pop(),
                 _ => Some(stack.remove(0)),
             };
+            IP += 1;
+            continue;
         },
     }
 }

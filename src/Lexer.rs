@@ -25,7 +25,7 @@ pub fn Lex(vec: BitVec<u8, Msb0>) -> Vec<Token> {
         i += counter;
         continue;
     }
-    if vec[i] == false && vec[i + 1] {
+    else if vec[i] == false && vec[i + 1] {
         i += counter;
         if vec[i] == false {
             let mut v: BitVec<u8, Msb0> = BitVec::new();
@@ -44,7 +44,6 @@ pub fn Lex(vec: BitVec<u8, Msb0>) -> Vec<Token> {
     }
     if vec[i] == true && !vec[i + 1] {
         i += counter;
-        i += 1;
         if vec[i] == false {
         tokens.push(pop(LEOMode::Msb));
         }
