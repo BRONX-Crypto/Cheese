@@ -18,9 +18,10 @@ pub enum LEOMode {
 pub fn Lex(vec: BitVec<u8, Msb0>) -> Vec<Token> {
     let mut tokens = Vec::new();
     let mut i = 0;
-    const counter = 1;
+    const counter: usize = 1;
+    while i < vec.len() {
     if vec[i] == false {
-        tokens.push(nop)
+        tokens.push(nop);
         i += counter;
         continue;
     }
@@ -39,5 +40,6 @@ pub fn Lex(vec: BitVec<u8, Msb0>) -> Vec<Token> {
         i += counter;
         continue;
     }
+}
     tokens
 }
