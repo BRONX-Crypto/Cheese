@@ -20,12 +20,12 @@ pub fn Lex(vec: BitVec<u8, Msb0>) -> Vec<Token> {
     let mut i = 0;
     const counter: usize = 1;
     while i < vec.len() {
-    if vec[i] == false {
+    if vec[i] == false && !vec[i + 1] {
         tokens.push(nop);
         i += counter;
         continue;
     }
-    if vec[i] == true {
+    if vec[i] == false && vec[i + 1] {
         i += counter;
         if vec[i] == false {
             i += 1;
