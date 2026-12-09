@@ -58,7 +58,7 @@ pub fn process(tokens: Vec<Token>) {
             IP += 1;
             continue;
         }
-        replace(_) => {                               match &tokens[IP] {                        replace(Msb(v)) => {                                                     stack.push(*v);                                              }                                      replace(Lsb(v)) => {                                                  stack.insert(0, *v);                                                                         }                                      _ => (),                           }                                      IP += 1;                               continue;                          },
+        replace(_) => {                             match &tokens[IP] {                        replace(Msb(v)) => {          if stack.len() >= 1 { stack.pop(); }                                          stack.push(*v);                                              }                                      replace(Lsb(v)) => {                            if stack.len() >= 0 { stack.remove(0); }                    stack.insert(0, *v);                                                                         }                                      _ => (),                           }                                      IP += 1;                               continue;                          },
     }
 }
 
