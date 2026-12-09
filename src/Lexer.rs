@@ -1,16 +1,16 @@
 use bitvec::prelude::*;
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub enum Token {
     nop,
     push(PushMode),
     pop(LEOMode),
 } use Token::*;
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub enum PushMode {
     Msb(BitVec<u8, Msb0>),
     Lsb(BitVec<u8, Msb0>),
 } use PushMode::*;
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub enum LEOMode {
     Msb,
     Lsb,
