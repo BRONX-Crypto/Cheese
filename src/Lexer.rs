@@ -4,6 +4,7 @@ pub enum Token {
     nop,
     push(PushMode),
     pop(LEOMode),
+    copy(LEOMode),
 } use Token::*;
 #[derive(Debug, Clone)]
 pub enum PushMode {
@@ -49,6 +50,17 @@ pub fn Lex(vec: BitVec<u8, Msb0>) -> Vec<Token> {
         }
         else {
             tokens.push(pop(LEOMode::Lsb));
+        }
+        i += 1;
+        continue;
+    }
+    if vec[i] && vec[i+1] {
+        i += counter;
+        if vec[i] == false {
+            tokens.push(copy(LEOMode::Msb));
+        }
+        else {
+            tokens.push(copy(LEOMode::Lsb));
         }
         i += 1;
         continue;
