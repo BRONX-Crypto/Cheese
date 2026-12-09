@@ -3,6 +3,7 @@ use crate::Lexer::Token;
 use crate::Lexer::Token::*;
 use crate::Lexer::PushMode;
 use crate::Lexer::PushMode::*;
+use crate::Lexer::LEOMode;
 pub fn process(tokens: Vec<Token>) {
     let mut stack: BitVec<u8, Msb0> = BitVec::new();
     let mut IP = 0;
@@ -28,7 +29,12 @@ pub fn process(tokens: Vec<Token>) {
             IP += 1;
             continue;
         },
-        _ => (),
+        pop(_) => {
+            match tokens[IP] {
+                pop(LEOMode::Msb) => stack.pop(),
+                _ => Some(stack.remove(0)),
+            };
+        },
     }
 }
 

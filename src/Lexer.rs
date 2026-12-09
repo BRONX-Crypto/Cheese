@@ -18,7 +18,7 @@ pub enum LEOMode {
 pub fn Lex(vec: BitVec<u8, Msb0>) -> Vec<Token> {
     let mut tokens = Vec::new();
     let mut i = 0;
-    const counter: usize = 1;
+    const counter: usize = 2;
     while i < vec.len() {
     if vec[i] == false && !vec[i + 1] {
         tokens.push(nop);
@@ -28,18 +28,30 @@ pub fn Lex(vec: BitVec<u8, Msb0>) -> Vec<Token> {
     if vec[i] == false && vec[i + 1] {
         i += counter;
         if vec[i] == false {
-            i += 1;
             let mut v: BitVec<u8, Msb0> = BitVec::new();
+            i += 1;
             v.push(vec[i]);
             tokens.push(push(Msb(v)));
         }
         else {
-            i += 1;
             let mut v: BitVec<u8, Msb0> = BitVec::new();
+            i += 1;
             v.push(vec[i]);
             tokens.push(push(Lsb(v)));
         }
+        i += 1;
+        continue;
+    }
+    if vec[i] == true && !vec[i + 1] {
         i += counter;
+        i += 1;
+        if vec[i] == false {
+        tokens.push(pop(LEOMode::Msb));
+        }
+        else {
+            tokens.push(pop(LEOMode::Lsb));
+        }
+        i += 1;
         continue;
     }
 }
