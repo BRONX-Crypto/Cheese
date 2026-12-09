@@ -28,11 +28,13 @@ pub fn Lex(vec: BitVec<u8, Msb0>) -> Vec<Token> {
     if vec[i] == true {
         i += counter;
         if vec[i] == false {
+            i += 1;
             let mut v: BitVec<u8, Msb0> = BitVec::new();
             v.push(vec[i]);
             tokens.push(push(Msb(v)));
         }
         else {
+            i += 1;
             let mut v: BitVec<u8, Msb0> = BitVec::new();
             v.push(vec[i]);
             tokens.push(push(Lsb(v)));
