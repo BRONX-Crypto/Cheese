@@ -6,11 +6,12 @@ pub enum Token {
     pop(LEOMode),
     copy(LEOMode),
     swap(LEOMode),
+    replace(PushMode)
 } use Token::*;
 #[derive(Debug, Clone)]
 pub enum PushMode {
-    Msb(BitVec<u8, Msb0>),
-    Lsb(BitVec<u8, Msb0>),
+    Msb(bool),
+    Lsb(bool),
 } use PushMode::*;
 #[derive(Debug, Clone)]
 pub enum LEOMode {
@@ -30,16 +31,12 @@ pub fn Lex(vec: BitVec<u8, Msb0>) -> Vec<Token> {
     else if vec[i] == false && !vec[i + 1] && vec[i+2] {
         i += counter;
         if vec[i] == false {
-            let mut v: BitVec<u8, Msb0> = BitVec::new();
             i += 1;
-            v.push(vec[i]);
-            tokens.push(push(Msb(v)));
+            tokens.push(push(Msb(vec[i])));
         }
         else {
-            let mut v: BitVec<u8, Msb0> = BitVec::new();
             i += 1;
-            v.push(vec[i]);
-            tokens.push(push(Lsb(v)));
+            tokens.push(push(Lsb(vec[i])));
         }
         i += 1;
         continue;
@@ -77,6 +74,8 @@ pub fn Lex(vec: BitVec<u8, Msb0>) -> Vec<Token> {
         i += 1;
         continue;
     }
+else if vec[i] == true && !vec[i + 1] && vec[i+2] {                              i += counter;                          if vec[i] == false {                                                       i += 1;                                                     tokens.push(replace(Msb(vec[i])));         }                                      else {                                                                  i += 1;                                                   tokens.push(replace(Lsb(vec[i])));         }                                      i += 1;
+        continue;                          }                                  
 }
     tokens
 }

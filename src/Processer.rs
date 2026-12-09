@@ -15,14 +15,10 @@ pub fn process(tokens: Vec<Token>) {
         push(_) => {
             match &tokens[IP] {
                 push(Msb(v)) => {
-                    for x in &*v {
-                        stack.push(*x);
-                    }
+                        stack.push(*v);
                 }
                 push(Lsb(v)) => {
-                    for x in &*v {
-                        stack.insert(0, *x);
-                    }
+                        stack.insert(0, *v);
                 }
                 _ => (),
             }
@@ -62,6 +58,7 @@ pub fn process(tokens: Vec<Token>) {
             IP += 1;
             continue;
         }
+        replace(_) => {                               match &tokens[IP] {                        replace(Msb(v)) => {                                                     stack.push(*v);                                              }                                      replace(Lsb(v)) => {                                                  stack.insert(0, *v);                                                                         }                                      _ => (),                           }                                      IP += 1;                               continue;                          },
     }
 }
 
