@@ -1,0 +1,2 @@
+in 0, 1 version of cheese the instruction nop = 0
+instrution push git field in next bit for Msb or Lsb and in the next bit we have content and the content bit will push and in the final the push statement is 3 bit in 0..=1 version of cheese
