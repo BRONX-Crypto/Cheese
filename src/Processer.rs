@@ -51,6 +51,17 @@ pub fn process(tokens: Vec<Token>) {
             IP += 1;
             continue;
         }
+        swap(_) => {
+            match tokens[IP] {
+                swap(LEOMode::Msb) => {
+                    let len = stack.len();
+                    stack.swap(len - 1, len - 2)
+                },
+                _ => stack.swap(0, 1),
+            }
+            IP += 1;
+            continue;
+        }
     }
 }
 
